@@ -11,7 +11,15 @@ The purpose of this organisation is to implement the PI AQM in the Linux Kernel.
 ### Week 2
 1. Started reading through the PIE [source code](https://github.com/torvalds/linux/blob/63bdf4284c38a48af21745ceb148a087b190cd21/net/sched/sch_pie.c) in Linux. We finished one pass of the code until line 450 and have accumulated a bunch of doubts. We have documented our findings [here](https://github.com/linux-pi-programmers/linux/wiki/PIE-Implementation-in-Linux-Kernel)
 2. Created an organisation. Forked the kernel and pushed existing wiki articles here.
+3. Began Implementation. 
 
+## Development
+This is just a summary of the changes we've made till now. For more details, look at commit history.
+ - Created a copy of `sch_pie.c`
+ - Renamed all `pie` functions to `pi`.
+ - Removed `burst_time` related statements. 
+ - Added `tc_pi_xstats`
+ 
 ## Members
  - [Adwaith G. Gautam](https://github.com/adwait1-G)
  - [Gurupungav Narayanan](https://github.com/gurupunskill)

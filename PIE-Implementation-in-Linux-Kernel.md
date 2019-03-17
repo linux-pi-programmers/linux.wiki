@@ -79,7 +79,7 @@ static void pie_vars_init(struct pie_vars *vars)
 ```c
 static bool drop_early(struct Qdisc *sch, u32 packet_size)
 ``` 
-> Performs the dropping operation based on if burst allowance is available and by comparing current queue delay to a random number that is generated
+ - Performs the dropping operation based on if burst allowance is available and by comparing current queue delay to a random number that is generated
 
 
 ### `pie_qdisc_enqueue`
@@ -87,7 +87,6 @@ static bool drop_early(struct Qdisc *sch, u32 packet_size)
  static int pie_qdisc_enqueue(struct sk_buff *skb, struct Qdisc *sch,
 			     struct sk_buff **to_free)
  ```
- > Where is the random number generated to be compared with `prob` and the packet dropped?
  
 
 ### `pie_policy`

@@ -13,12 +13,24 @@ The purpose of this organisation is to implement the PI AQM in the Linux Kernel.
 2. Created an organisation. Forked the kernel and pushed existing wiki articles here.
 3. Began Implementation. 
 
+### Week 3
+1. To the best of our knowledge, chopped off all the parts of PIE that aren't needed. Knobs like alpha, beta, q_ref are yet to be updated.
+2. Made sch_pi.c in line with the formatting requirements of checkpatch.pl
+3. Downloaded and set up the testbed consisting of multiple VMs and namespaces.
+4. Got experience of compiling the entire Linux kernel for the first time and installed the same onto the router in the testbed topology
+5. Added the required files to iproute2 repository and installed the same on to the router. Now, have to set AQM to PI using tc on the router and record results using `flent`.
+
+
 ## Development
 This is just a summary of the changes we've made till now. For more details, look at commit history.
  - Created a copy of `sch_pie.c`
  - Renamed all `pie` functions to `pi`.
  - Removed `burst_time` related statements. 
  - Added `tc_pi_xstats`
+
+In iproute2:
+ - Created `tc/q_pi.c`
+ - Updated `include/uapi/linux/pkt_sched.h`
  
 ## Members
  - [Adwaith G. Gautam](https://github.com/adwait1-G)

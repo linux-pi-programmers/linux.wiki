@@ -34,7 +34,8 @@ In iproute2:
  
 flent:
  - install using `sudo add-apt-repository ppa:tohojo/flent` `sudo apt-get update` `sudo apt-get install flent`
-
+ - in `run-scripts`, change `tcp_5up` to `tcp_4up` and `tcp50_up` to `tcp_12up`
+ - run the script using `sudo ./run-scripts`
 ## Members
  - [Adwaith G. Gautam](https://github.com/adwait1-G)
  - [Gurupungav Narayanan](https://github.com/gurupunskill)

@@ -32,6 +32,9 @@ In iproute2:
  - Created `tc/q_pi.c`
  - Updated `include/uapi/linux/pkt_sched.h`
  
+flent:
+ - install using `sudo add-apt-repository ppa:tohojo/flent` `sudo apt-get update` `sudo apt=get install flent`
+
 ## Members
  - [Adwaith G. Gautam](https://github.com/adwait1-G)
  - [Gurupungav Narayanan](https://github.com/gurupunskill)

@@ -20,6 +20,10 @@ The purpose of this organisation is to implement the PI AQM in the Linux Kernel.
 4. Got experience of compiling the entire Linux kernel for the first time and installed the same onto the router in the testbed topology
 5. Added the required files to iproute2 repository and installed the same on to the router. Now, have to set AQM to PI using tc on the router and record results using `flent`.
 
+### Week 4
+1. Updated the the knobs of a,b and q_ref to those of the original paper and tested using flent.
+2. Downgraded matplotlib to 2.1.2 (from 3.0.3) because flent was erroring out and obtained primitive visualizations for the implementation
+3. TODO: Clean up code and make a ```.github.io``` website to accompany the code we've written for reference when submitting the patch
 
 ## Development
 This is just a summary of the changes we've made till now. For more details, look at commit history.

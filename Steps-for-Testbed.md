@@ -7,8 +7,44 @@
 3. While setting up the QEMU ubuntu server, set all usernames and passwords as "ubuntu"
 	run ```sudo apt-get update``` and ```sudo apt-get upgrade``` after installation is done
 
+sudo ./close
+
+To build kernel:
+
+1. git clean --dffv
+2. cp config file from boot to linux
+3. update Kconfig
+3. make olddefconfig
+4. make prepare
+6. make modules_prepare (requires libelf-dev, libelf-devel)
+7. make -j 8 m=net/sched
+8. make -j <no_of_cores>? 
+
+Now kernel image should be built. to install it onto the routers:
+<br>
+path_to_router = ../images/router
+
+```bash
+make INSTALL_MOD_PATH=path_to_router modules_install
+make INSTALL_PATH=path_to_router/boot install
+```
+To open VM in QEMU, goto ../images and type:
+```
+qemu-system-x86_64 -m 1G --enable-kvm -hda router.qcow2 
+```
+in VM:
+
+```bash
+cd /lib/modules/5.0.0+
+find . -name *.ko -exec strip --strip-unneeded {} +
+sudo update-initramfs -c -k 5.0.0
+sudo update-grub
+sudo update-grub2
+poweroff
+```
 
 
+ROUGH WORK:
 make modules_install - standard
 instead:
 make INSTALL_MOD_PATH=<path to root (incl router)> modules_install
@@ -18,23 +54,5 @@ make install
 make INSTALL_PATH=<path to root (incl router)>/boot install
 
 
-sudo ./close
-qemu-system-x86_64 -m 1G --enable-kvm -hda router.qcow2 (in images)
 
-in VM:
-sudo update-initramfs -c -k 5.0.0
 
-sudo update-grub
-poweroff
-
-1. git clean --dffv
-2. cp config file from boot to linux
-3. make olddefconfig
-4. make prepare
-5. make modules_prepare (requires libelf-dev, libelf-devel)
- update Kconfig
-6. make -j 8 m=net/sched
-
-5. make -j <no_of_cores>? 
-6. update Kconfig 
-7. 

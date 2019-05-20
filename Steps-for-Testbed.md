@@ -30,13 +30,13 @@ make INSTALL_PATH=path_to_router/boot install
 ```
 To open VM in QEMU, goto ../images and type:
 ```
-qemu-system-x86_64 -m 1G --enable-kvm -hda router.qcow2 
+sudo qemu-system-x86_64 -m 1G --enable-kvm -hda router.qcow2 
 ```
 in VM:
 
 ```bash
 cd /lib/modules/5.0.0+
-find . -name *.ko -exec strip --strip-unneeded {} +
+sudo find . -name *.ko -exec strip --strip-unneeded {} +
 sudo update-initramfs -c -k 5.0.0
 sudo update-grub
 sudo update-grub2
@@ -53,6 +53,16 @@ installs the kernel:
 make install 
 make INSTALL_PATH=<path to root (incl router)>/boot install
 
+
+
+## NOTE
+When installing iproute2 in the VM, run 
+```
+sudo apt-get install --reinstall build-essential
+sudo apt-get install bison
+sudo apt-get install flex
+```
+before running the `make` command
 
 
 

@@ -42,6 +42,12 @@ sudo update-grub
 sudo update-grub2
 poweroff
 ```
+To view statistics while the tests are running,
+```
+sudo ip netns exec peer-1 ssh ubuntu@10.0.4.2
+watch -n 0.1 "tc -s qdisc show dev ifb-r1r2-0"
+```
+
 
 
 ROUGH WORK:

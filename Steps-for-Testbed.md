@@ -11,6 +11,7 @@ sudo ./close
 
 To build kernel:
 0. Commit your changes!
+make clean
 1. git clean --dffv
 2. cp config file from boot to linux
 3. update Kconfig

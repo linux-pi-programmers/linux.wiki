@@ -10,17 +10,17 @@
 sudo ./close
 
 To build kernel:
-0. Commit your changes!
-make clean
-1. git clean --dffv
-2. cp config file from boot to linux
-3. update Kconfig
-4. make olddefconfig
-5. make menuconfig
-6. make prepare
-7 make modules_prepare (requires libelf-dev, libelf-devel)
-8. make -j 8 m=net/sched
-9. make -j <no_of_cores>? 
+1. Commit your changes!
+2.make clean
+3. git clean --dffv
+4. cp config file from boot to linux
+5. update Kconfig
+6. make olddefconfig
+7. make menuconfig
+8. make prepare
+9 make modules_prepare (requires libelf-dev, libelf-devel)
+10. make -j 8 m=net/sched
+11. make -j <no_of_cores>? 
 
 Now kernel image should be built. to install it onto the routers:
 <br>

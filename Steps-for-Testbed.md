@@ -74,3 +74,9 @@ before running the `make` command
 
 
 
+Deleting qdisc:
+sudo tc qdisc del dev ifb-r1r2-0 root
+
+Viewing printk:
+```dmesg``` - print kernel ring buffer
+
